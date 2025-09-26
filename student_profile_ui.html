@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <title>Student Full View</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    a {
+      text-decoration: none;
+      color: #007bff;
+    }
+
+    .container {
+      max-width: 1110px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      border-radius: 20px;
+    }
+
+    .row {
+      display: flex;
+      gap: 0;
+      margin-bottom: 0;
+    }
+
+    .col {
+      flex: 1;
+    }
+
+    .col-2 {
+      flex: 0 0 150px;
+      text-align: center;
+    }
+
+    .profile-img {
+      width: 100px;
+      height: 150px;
+      object-fit: cover;
+
+      box-shadow: 0px 4px 8px rgb(98, 98, 98);
+    }
+
+    .btn-small {
+      display: block;
+      margin: 10px auto;
+      padding: 5px 30px;
+      font-size: 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0px 1px 5px -1px black;
+    }
+
+    .btn-small:hover {
+      background: #e0e0e0;
+    }
+
+    .btn-small:hover::after {
+      background: #007bff;
+      transition: 0.3s;
+    }
+
+    .table {
+      width: 100%;
+      /* border-collapse: collapse; */
+      margin: 0;
+    }
+
+    .table th,
+    .table td {
+      border: 1px solid #000000;
+      padding: 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .table th {
+      background-color: #e9fbe9;
+    }
+
+    .section-title {
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      margin: 4px 2px;
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      border-radius: 3px;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    .badge.selected {
+      background-color: #155724;
+      color: #ffffff;
+      border: 1px solid #0b2e13;
+    }
+
+    .btn-toggle-course {
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+      font-size: 15px;
+      border-radius: 4px;
+      padding: 8px 16px;
+      box-shadow: 0px 1px 5px -1px black;
+    }
+
+    .btn-toggle-course1 {
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+      font-size: 15px;
+      border-radius: 4px;
+      padding: 8px 16px;
+      box-shadow: 0px 2px 6px -2px black;
+    }
+
+    #course-section {
+      display: none;
+    }
+
+    .section-title {
+      background-color: #ffffff;
+      padding: 8px 16px;
+      border: 2px solid black;
+      border-radius: 5px;
+    }
+
+    .section-option {
+      display: flex;
+    }
+
+    .section-options {
+      margin-right: 80px;
+    }
+
+    .logout-btn {
+      background: #2176c7;
+      color: #fff;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 4px;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .logout-btn:hover {
+      background: #003b5c;
+    }
+
+    /* ID Card Popup Styles */
+    #idCardPopup {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #studentProgram{
+      text-transform:uppercase;
+    }
+
+    #idCardPopup .popup-content {
+      background: #fff;
+      border-radius: 12px;
+      padding: 32px 24px;
+      min-width: 300px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      position: relative;
+    }
+
+    #idCardPopup .close-btn {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    #idCardPopup #popupStudentImage {
+      width: 90px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px #888;
+    }
+
+    #idCardPopup #popupStudentName {
+      margin: 16px 0 8px 0;
+      font-size: 1.2em;
+    }
+
+    #idCardPopup #popupStudentRegId {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .edit-btn {
+      margin-left: 5px;
+      font-size: 22px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: #000000;
+    }
+
+    .edit-btn:hover {
+      color: #000000;
+    }
+
+    .edit-field-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 8px;
+    }
+
+    .edit-btn {
+      margin-left: auto;
+    }
+
+    i#studentAadharFull,
+    #studentAadharMasked {
+      font-family: 'Courier New', Courier, monospace;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2><a href="#"><span id="studentName"></span></a> - Student Profile</h2>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+
+    <div class="row">
+      <div class="col">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Registration Date</th>
+              <th>Status</th>
+              <th>User Name</th>
+              <th>Password</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td id="regDate">31/08/2024</td>
+              <td>Registered</td>
+              <td><span id="username"></span></td>
+              <td><span id="password"></span></td>
+            </tr>
+          </tbody>
+        </table>
+        <table class="table">
+          <tbody>
+            <tr>
+              <td><strong>Name</strong></td>
+              <td>
+                <span class="edit-field-wrap">
+                  <span id="StudentName"></span>
+                  <button class="edit-btn" onclick="editField('StudentName')"><i
+                      class="fa-solid fa-pen-to-square"></i></button>
+                </span>
+
+              </td>
+              <td><strong>Mobile</strong></td>
+              <td>
+                <span class="edit-field-wrap">
+                  <span id="studentMobile"></span>
+                  <button class="edit-btn" onclick="editField('studentMobile')"><i
+                      class="fa-solid fa-pen-to-square"></i></button>
+                </span>
+
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Email</strong></td>
+              <td>
+                <span class="edit-field-wrap">
+                  <span id="studentEmail"></span>
+                  <button class="edit-btn" onclick="editField('studentEmail')"><i
+                      class="fa-solid fa-pen-to-square"></i></button>
+                </span>
+              </td>
+              <td><strong>Date of Birth</strong></td>
+              <td>
+                <span class="edit-field-wrap">
+                  <span id="studentDob"></span>
+                  <button class="edit-btn" onclick="editField('studentDob')"><i
+                      class="fa-solid fa-pen-to-square"></i></button>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Aadhar No</strong></td>
+              <td>
+                <span class="edit-field-wrap">
+                  <span id="studentAadharMasked"></span>
+                  <span id="studentAadharFull" style="display: none;"></span>
+                  <span id="aadharEyeIcon" style="cursor:pointer; margin-left:8px;" title="Show/Hide">
+                    <i class="fa fa-eye"></i>
+                  </span>
+                </span>
+              </td>
+              <td><strong>Program</strong></td>
+              <td><span id="studentProgram"></span></td>
+            </tr>
+            <tr>
+              <td><strong>Address</strong></td>
+              <td colspan="3">
+                <span class="edit-field-wrap">
+                  <span id="studentAddress"></span>
+                  <button class="edit-btn" onclick="editField('studentAddress')"><i
+                      class="fa-solid fa-pen-to-square"></i></button>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Remark</strong></td>
+              <td>...</td>
+              <td><strong>Gender</strong></td>
+              <td>
+                <span class="edit-field-wrap">
+                  <span id="studentGender"></span>
+                  <button class="edit-btn" onclick="editField('studentGender')"><i
+                      class="fa-solid fa-pen-to-square"></i></button>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Guardian Name</strong></td>
+              <td>
+                <span class="edit-field-wrap">
+                  <span id="guardianName"></span>
+                  <button class="edit-btn" onclick="editField('guardianName')"><i
+                      class="fa-solid fa-pen-to-square"></i></button>
+                </span>
+              </td>
+              <td><strong>Guardian No</strong></td>
+              <td>
+                <span class="edit-field-wrap">
+                  <span id="guardianNo"></span>
+                  <button class="edit-btn" onclick="editField('guardianNo')"><i
+                      class="fa-solid fa-pen-to-square"></i></button>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Occupation</strong></td>
+              <td>
+                <span class="edit-field-wrap">
+                  <span id="occupation"></span>
+                  <button class="edit-btn" onclick="editField('occupation')"><i
+                      class="fa-solid fa-pen-to-square"></i></button>
+                </span>
+              </td>
+              <td><strong>PinCode</strong></td>
+              <td>
+                <span class="edit-field-wrap">
+                  <span id="pincode"></span>
+                  <button class="edit-btn" onclick="editField('pincode')"><i
+                      class="fa-solid fa-pen-to-square"></i></button>
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="col-2">
+        <img id="studentImage" src="" class="profile-img" alt="Photo">
+        <button class="btn-small" onclick="openIdCardPopup()">ID Card</button>
+      </div>
+    </div>
+
+    <!-- Attachment Toggle Button -->
+    <button class="btn-toggle-course1" onclick="toggleAttachment()">Attachment</button>
+
+    <!-- Attachment Upload Table -->
+    <div id="attachment-section" style="display: none; margin-top: 20px;">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Aadhar Card</th>
+            <th>ID Card</th>
+            <th>Passport</th>
+            <th>Driving Licence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <input type="file" id="aadharUpload" accept="image/*" style="display:block;margin-bottom:5px;">
+              <button onclick="uploadDoc('aadhar')">Upload</button>
+              <span id="aadharPreview" style="display:none;">
+                <img id="aadharImg" src="" alt="Aadhar" style="width:40px;height:40px;vertical-align:middle;">
+                <span onclick="toggleDoc('aadhar')" style="cursor:pointer;font-size:18px;"
+                  id="aadharEye">&#128065;</span>
+              </span>
+            </td>
+            <td>
+              <input type="file" id="idcardUpload" accept="image/*" style="display:block;margin-bottom:5px;">
+              <button onclick="uploadDoc('idcard')">Upload</button>
+              <span id="idcardPreview" style="display:none;">
+                <img id="idcardImg" src="" alt="ID Card" style="width:40px;height:40px;vertical-align:middle;">
+                <span onclick="toggleDoc('idcard')" style="cursor:pointer;font-size:18px;"
+                  id="idcardEye">&#128065;</span>
+              </span>
+            </td>
+            <td>
+              <input type="file" id="passportUpload" accept="image/*" style="display:block;margin-bottom:5px;">
+              <button onclick="uploadDoc('passport')">Upload</button>
+              <span id="passportPreview" style="display:none;">
+                <img id="passportImg" src="" alt="Passport" style="width:40px;height:40px;vertical-align:middle;">
+                <span onclick="toggleDoc('passport')" style="cursor:pointer;font-size:18px;"
+                  id="passportEye">&#128065;</span>
+              </span>
+            </td>
+            <td>
+              <input type="file" id="dlUpload" accept="image/*" style="display:block;margin-bottom:5px;">
+              <button onclick="uploadDoc('dl')">Upload</button>
+              <span id="dlPreview" style="display:none;">
+                <img id="dlImg" src="" alt="Driving Licence" style="width:40px;height:40px;vertical-align:middle;">
+                <span onclick="toggleDoc('dl')" style="cursor:pointer;font-size:18px;" id="dlEye">&#128065;</span>
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+
+    <div class="section-title">Status
+      <div class="section-option">
+        <div class="section-options">
+          <span class="badge">Coming</span>
+          <span class="badge">Not Coming</span>
+        </div>
+        <div class="section-options">
+          <span class="badge">Full Paid</span>
+          <span class="badge">Unpaid</span>
+          <span class="badge">Quit</span>
+        </div>
+        <div class="section-options">
+          <span class="badge">Active</span>
+          <span class="badge">Block</span>
+          <span class="badge">Old</span>
+        </div>
+        <div class="section-options">
+          <span class="badge">Archive</span>
+          <span class="badge">Not Archive</span>
+        </div>
+      </div>
+    </div>
+
+    <br>
+
+    <button class="btn-toggle-course" onclick="toggleCourseSection()">Course Subscription [1]</button>
+    <div id="course-section">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Reg. Date</th>
+            <th>Program</th>
+            <th>Course</th>
+            <th>Duration</th>
+            <th>Base Fees</th>
+            <th>GST 18%</th>
+            <th>Fees Including GST</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+          <tr>
+            <td>31/08/2024</td>
+            <td><span id="studentprogram" style="text-transform: uppercase;"></span></td>
+            <td><span id="studentCourse"></span></td>
+            <td><span id="studentDuration"></span></td>
+            <td><span id="studentfees"></span></td>
+            <td><span id="studentGST"></span></td>
+            <td><span id="studentTotalFees"></span></td>
+          </tr>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ID Card Popup -->
+  <div id="idCardPopup"
+    style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.5); z-index:9999; align-items:center; justify-content:center;">
+    <div
+      style="background:#fff; border-radius:12px; padding:32px 24px; min-width:300px; box-shadow:0 4px 24px rgba(0,0,0,0.2); text-align:center; position:relative;">
+      <button onclick="closeIdCard()"
+        style="position:absolute; top:8px; right:12px; background:none; border:none; font-size:22px; cursor:pointer;">&times;</button>
+      <img src="Compress Sampurna skills.png" alt="" style="width: 200px;"> <button onclick="printIdCard()"
+        class="print-btn"
+        style="position:absolute; top:8px; right:48px; background:none; border:none; font-size:22px; cursor:pointer;"
+        title="Print">
+        <i class="fa fa-print"></i>
+      </button><br> <br>
+      <img id="popupStudentImage" src="" alt="Photo"
+        style="width:90px; height:120px; object-fit:cover; border-radius:8px; box-shadow:0 2px 8px #888;">
+      <h3 id="popupStudentName" style="margin:16px 0 8px 0; font-size:1.2em;"></h3>
+      <div id="popupStudentRegId" style="font-weight:bold; color:#333;"></div>
+      <div id="popupStudentDob" style="font-weight:bold; color:#333;"></div>
+      <div id="popupStudentProgram" style="font-weight:bold; color:#333;"></div>
+      <div id="popupStudentCourse" style="font-weight:bold; color:#333;"></div>
+      <div id="popupStudentPhone" style="font-weight:bold; color:#333;"></div>
+      <div id="popupStudentEmail" style="font-weight:bold; color:#333;"></div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const studentData = JSON.parse(sessionStorage.getItem("studentData") || "{}");
+      if (!studentData || !studentData.name) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      // Header name
+      document.getElementById("studentName").textContent = studentData.name || "";
+
+      // Basic login info
+      document.getElementById("username").textContent = studentData.regId || "";
+      document.getElementById("password").textContent = studentData.password || "";
+
+      // Profile details
+      document.getElementById("StudentName").textContent = studentData.name || "";
+      document.getElementById("guardianName").textContent = studentData.guardian || "";
+      document.getElementById("studentMobile").textContent = studentData.phone || "";
+      document.getElementById("studentEmail").textContent = studentData.email || "";
+      document.getElementById("studentAddress").textContent = studentData.address || "";
+      document.getElementById("studentDob").textContent = formatDate(studentData.dob) || "";
+      document.getElementById("studentGender").textContent = studentData.gender || "";
+      document.getElementById("studentProgram").textContent = studentData.program || "";
+      document.getElementById("studentprogram").textContent = studentData.program || "";
+      document.getElementById("studentCourse").textContent = studentData.course || "";
+      document.getElementById("studentDuration").textContent = studentData.duration || "";
+      document.getElementById("studentfees").textContent = studentData.fees || "";
+
+      // Mask Aadhar number and setup toggle
+      const aadhar = (studentData.adhar || "").toString().replace(/\D/g, ""); // Remove non-digits
+      let masked = "";
+      if (aadhar && aadhar.length === 12) {
+        masked = "xxxx-xxxx-" + aadhar.slice(-4);
+      } else if (aadhar && aadhar.length > 4) {
+        masked = "xxxx-xxxx-" + aadhar.slice(-4);
+      } else {
+        masked = "aadhar";
+      }
+      document.getElementById("studentAadharMasked").textContent = masked;
+      document.getElementById("studentAadharMasked").style.display = "inline";
+      document.getElementById("studentAadharFull").textContent = aadhar;
+      document.getElementById("studentAadharFull").style.display = "none";
+
+      const eyeIcon = document.getElementById("aadharEyeIcon");
+      if (eyeIcon) {
+        let isMasked = true;
+        eyeIcon.onclick = function () {
+          isMasked = !isMasked;
+          document.getElementById("studentAadharMasked").style.display = isMasked ? "inline" : "none";
+          document.getElementById("studentAadharFull").style.display = isMasked ? "none" : "inline";
+          eyeIcon.innerHTML = isMasked
+            ? '<i class="fa fa-eye"></i>'
+            : '<i class="fa fa-eye-slash"></i>';
+        };
+      }
+
+      // Image
+      if (studentData.image) {
+        document.getElementById("studentImage").src =
+          studentData.image.startsWith("data:") ? studentData.image : "data:image/jpeg;base64," + studentData.image;
+      }
+
+      // Course fees calculation
+      const BASEVALUE = studentData.fees || "0";
+      const studentFeesEl = document.getElementById("studentfees");
+      const studentGSTEl = document.getElementById("studentGST");
+      const studentTotalEl = document.getElementById("studentTotalFees");
+      if (studentFeesEl || studentGSTEl || studentTotalEl) {
+        studentFeesEl.textContent = BASEVALUE;
+        const baseFees = parseFloat(BASEVALUE.replace(/[^0-9.]/g, "")) || 0;
+        const gst = baseFees * 0.18;
+        const total = baseFees + gst;
+        studentGSTEl.textContent = gst.toFixed(2);
+        studentTotalEl.textContent = total.toFixed(2);
+      }
+
+      // Badge selection
+      const badges = document.querySelectorAll(".badge");
+      badges.forEach(function (badge) {
+        badge.addEventListener("click", function () {
+          badge.classList.toggle("selected");
+        });
+      });
+    });
+
+    function toggleCourseSection() {
+      var section = document.getElementById("course-section");
+      section.style.display = section.style.display === "block" ? "none" : "block";
+    }
+
+
+    function toggleAttachment() {
+      var section = document.getElementById("attachment-section");
+      section.style.display = section.style.display === "block" ? "none" : "block";
+    }
+
+    function logout() {
+      sessionStorage.removeItem("studentData");
+      window.location.href = "login.html";
+    }
+
+    // Function to format date string in "dd/mmm/yyyy" format
+    function formatDate(dateStr) {
+      if (!dateStr) return "";
+      // Remove time part if present (assumes ISO format "yyyy-mm-ddT...")
+      const [year, month, day] = dateStr.split("T")[0].split("-");
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      return `${day}-${months[parseInt(month) - 1]}-${year}`;
+    }
+
+    function uploadDoc(type) {
+      let inputId = type + "Upload";
+      let previewId = type + "Preview";
+      let imgId = type + "Img";
+      let eyeId = type + "Eye";
+      const fileInput = document.getElementById(inputId);
+      if (!fileInput.files.length) {
+        alert("Please select a file to upload.");
+        return;
+      }
+      const file = fileInput.files[0];
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        // Show preview (hidden by default)
+        document.getElementById(imgId).src = e.target.result;
+        document.getElementById(previewId).style.display = "inline-block";
+        document.getElementById(imgId).style.display = "inline";
+        document.getElementById(eyeId).textContent = "🙈"; // Hide by default
+        document.getElementById(imgId).style.visibility = "hidden";
+
+        // Send to Apps Script backend
+        fetch('https://script.google.com/macros/s/AKfycbwFoS-G58hNuziG15jV2rUqunyzwDrsn2hJRHBNbrl4f4EJhyql6_BfC_TcCTXEo9FD/exec', {
+          method: 'POST',
+          body: JSON.stringify({
+            type: "docUpload",
+            regId: studentData.regId,
+            docType: type, // 'aadhar', 'idcard', 'passport', 'dl'
+            imageBase64: e.target.result.split(',')[1]
+          }),
+          headers: { 'Content-Type': 'application/json' }
+        })
+          .then(res => res.json())
+          .then(data => {
+            if (data.status === "success") {
+              alert("Document uploaded successfully!");
+            } else {
+              alert("Upload failed: " + (data.message || "Unknown error"));
+            }
+          })
+          .catch(() => alert("Upload failed: Network error"));
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function toggleDoc(type) {
+      let imgId = type + "Img";
+      let eyeId = type + "Eye";
+      let img = document.getElementById(imgId);
+      let eye = document.getElementById(eyeId);
+      if (img.style.visibility === "hidden") {
+        img.style.visibility = "visible";
+        eye.textContent = "👁️"; // Eye open
+      } else {
+        img.style.visibility = "hidden";
+        eye.textContent = "🙈"; // Eye closed
+      }
+    }
+
+    function openIdCardPopup() {
+      const studentData = JSON.parse(sessionStorage.getItem("studentData") || "{}");
+      document.getElementById("popupStudentName").textContent = studentData.name || "";
+      document.getElementById("popupStudentRegId").textContent = "Reg ID: " + (studentData.regId || "");
+      document.getElementById("popupStudentImage").src = studentData.image && studentData.image.startsWith("data:")
+        ? studentData.image
+        : "data:image/jpeg;base64," + (studentData.image || "");
+      let dobFormatted = formatDate(studentData.dob);
+      document.getElementById("popupStudentDob").textContent = "DOB: " + dobFormatted;
+      document.getElementById("popupStudentProgram").textContent = "Program: " + (studentData.program || "");
+      document.getElementById("popupStudentCourse").textContent = "Course: " + (studentData.course || "");
+      document.getElementById("popupStudentPhone").textContent = "Phone: " + (studentData.phone || "");
+      document.getElementById("popupStudentEmail").textContent = "Email: " + (studentData.email || "");
+      document.getElementById("idCardPopup").style.display = "flex";
+    }
+
+    function closeIdCard() {
+      document.getElementById("idCardPopup").style.display = "none";
+    }
+
+    // heres the function Of Edit button
+    function editField(fieldId) {
+      const field = document.getElementById(fieldId);
+      const currentValue = field.textContent;
+
+      // Special handling for DOB field
+      if (fieldId === "studentDob") {
+        // Convert current value (e.g. "11-Dec-2000") to yyyy-mm-dd for input[type=date]
+        let dateValue = "";
+        if (currentValue) {
+          const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+          const parts = currentValue.split("-");
+          if (parts.length === 3) {
+            const day = parts[0].padStart(2, "0");
+            const month = (months.indexOf(parts[1]) + 1).toString().padStart(2, "0");
+            const year = parts[2];
+            dateValue = `${year}-${month}-${day}`;
+          }
+        }
+        field.innerHTML = `
+      <input type="date" value="${dateValue}" id="${fieldId}_input" style="width:70%;">
+      <button class="edit-btn" onclick="saveField('${fieldId}')">
+        <i class="fa-solid fa-check"></i>
+      </button>
+    `;
+        document.getElementById(fieldId + "_input").focus();
+        return;
+      }
+
+      // Default for other fields
+      field.innerHTML = `
+    <input type="text" value="${currentValue}" id="${fieldId}_input" style="width:70%;">
+    <button class="edit-btn" onclick="saveField('${fieldId}')">
+      <i class="fa-solid fa-check"></i>
+    </button>
+  `;
+      document.getElementById(fieldId + "_input").focus();
+    }
+
+    function saveField(fieldId) {
+      const input = document.getElementById(fieldId + "_input");
+      let newValue = input.value;
+
+      // Special handling for DOB field to display as dd-Mmm-yyyy
+      if (fieldId === "studentDob") {
+        if (newValue) {
+          const dateObj = new Date(newValue);
+          const day = String(dateObj.getDate()).padStart(2, "0");
+          const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+          const month = months[dateObj.getMonth()];
+          const year = dateObj.getFullYear();
+          newValue = `${day}-${month}-${year}`;
+        }
+      }
+
+      const field = document.getElementById(fieldId);
+      field.innerHTML = `
+    <span class="edit-field-wrap">
+      <span>${newValue}</span>
+      
+    </span>
+  `;
+    }
+    function printIdCard() {
+      const printContents = document.getElementById("idCardPopup").innerHTML;
+      const originalContents = document.body.innerHTML;
+      document.body.innerHTML = printContents;
+      window.print();
+      document.body.innerHTML = originalContents;
+      location.reload(); // Reload to restore event listeners
+    }
+  </script>
+</body>
+
+</html>

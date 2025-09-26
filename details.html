@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Course Details</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #808080;
+      color: #000;
+      max-width: 700px;
+      margin: 30px auto;
+      font-weight: bold;
+        padding: 20px;
+    }
+    .container{
+  width: 450px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  padding: 15px;
+  margin: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 2px solid black;
+    }
+
+    th{
+      border: 2px solid black;
+      padding: 12px;
+      text-align: left;
+      background-color: limegreen;
+      color: black;
+    }
+    td {
+      border: 2px solid black;
+      padding: 12px;
+      text-align: left;
+    }
+
+
+    .highlight {
+      background-color: yellow;
+      font-weight: bold;
+    }
+
+    .emi-row {
+      background-color: #fff;
+      color: #000;
+    }
+
+    
+
+  </style>
+</head>
+<body>
+
+  <h2 style="text-align: center; font-size: 2rem;">Course Fee Details</h2>
+  <div class="container">
+
+  <table>
+    <tr><th>Course</th><td id="courseName" style="border: none;"></td></tr>
+    <tr><td style="border: none;"></td><td>Duration</td><td id="courseDuration"></td></tr>
+    <tr><td style="border: none;"></td><td>Base Fees</td><td id="baseFee"></td></tr>
+    
+    <tr><th>GST</th><td style="border: none;"></td></tr>
+    <tr><td style="border: none;"></td><td>CGST- 9%</td><td id="gst9_1"></td></tr>
+    <tr><td style="border: none;"></td><td>SGST- 9%</td><td id="gst9_2"></td></tr>
+    <tr><td style="border: none;"></td><td>Total GST- 18%</td><td id="gstTotal"></td></tr>
+    <tr><td style="border: none;"></td><td>Fees (GST included)</td><td class="highlight" id="totalWithGst"></td></tr>
+
+    <tr><th colspan="3">Monthly EMI</th></tr>
+    <tr class="emi-row"><td style="border: none;"></td><td>1</td><td id="emi1"></td></tr>
+    <tr class="emi-row"><td style="border: none;"></td><td>2</td><td id="emi2"></td></tr>
+    <tr class="emi-row"><td style="border: none;"></td><td>3</td><td id="emi3"></td></tr>
+    <tr class="emi-row"><td style="border: none;"></td><td>4</td><td id="emi4"></td></tr>
+    <tr class="emi-row"><td style="border: none;"></td><td>5</td><td id="emi5"></td></tr>
+    
+  </table>
+</div>
+  <!-- <script>
+  window.addEventListener("DOMContentLoaded", () => {
+    const data = JSON.parse(sessionStorage.getItem("courseDetails"));
+
+    if (!data) {
+      alert("No course data found. Please select a course first.");
+      return;
+    }
+
+    const formatCurrency = (num) => `₹${Number(num).toLocaleString()}`;
+
+    document.getElementById("courseName").textContent = data.course.replace(/_/g, " ").toUpperCase();
+    document.getElementById("courseDuration").textContent = data.duration;
+    document.getElementById("baseFee").textContent = data.fees;
+    document.getElementById("gst9_1").textContent = formatCurrency(data.gst / 2);
+    document.getElementById("gst9_2").textContent = formatCurrency(data.gst / 2);
+    document.getElementById("gstTotal").textContent = formatCurrency(data.gst);
+    document.getElementById("totalWithGst").textContent = formatCurrency(data.totalWithGst);
+
+    for (let i = 1; i <= 5; i++) {
+      const emiElem = document.getElementById(`emi${i}`);
+      if (emiElem) emiElem.textContent = formatCurrency(data.emi);
+    }
+  });
+</script> -->
+
+<script>
+window.addEventListener("DOMContentLoaded", () => {
+  const data = JSON.parse(sessionStorage.getItem("formData"));
+
+  if (!data) {
+    alert("No course data found. Please select a course first.");
+    return;
+  }
+
+  const formatCurrency = (num) => `₹${Number(num).toLocaleString()}`;
+
+  document.getElementById("courseName").textContent = data.course.replace(/_/g, " ").toUpperCase();
+  document.getElementById("courseDuration").textContent = data.duration;
+  document.getElementById("baseFee").textContent = data.fees;
+  
+  const fee = parseFloat(data.fees.replace(/[₹,]/g, ''));
+  const gst = fee * 0.18;
+  const totalWithGst = fee + gst;
+  const emi = Math.round(totalWithGst / 5);
+
+  document.getElementById("gst9_1").textContent = formatCurrency(gst / 2);
+  document.getElementById("gst9_2").textContent = formatCurrency(gst / 2);
+  document.getElementById("gstTotal").textContent = formatCurrency(gst);
+  document.getElementById("totalWithGst").textContent = formatCurrency(totalWithGst);
+
+  for (let i = 1; i <= 5; i++) {
+    document.getElementById(`emi${i}`).textContent = formatCurrency(emi);
+  }
+});
+
+
+</script>
+
+
+</body>
+</html>

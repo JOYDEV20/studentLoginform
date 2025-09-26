@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>Check Sheet Data in Console</h2>
+  <!-- Testing the google appscript api, data fetching via google sheet data print in console-->
+  <script>
+    fetch("https://script.google.com/macros/s/AKfycbzUg6MyIk4fALTqsE4URBh6nlxowRgK0lm3HlrD_lSq8iobuGOBziWhccI5cgHBVnHB/exec?loginRegId=PRI2302000&loginPass=pb@03062000")
+      .then(res => res.json())
+      .then(data => {
+        console.log("✅ Full Sheet Data:", data);
+        console.table(data);
+      })
+      .catch(err => console.error("❌ Error:", err));
+
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+   <title>Sampurna Login - EIS</title>
+
+   <style>
+      * {
+         box-sizing: border-box;
+         margin: 0;
+         padding: 0;
+
+      }
+
+      body {
+         margin: 0;
+         font-family: 'Segoe UI', sans-serif;
+         background: radial-gradient(circle at center, #004b91, #003b5c);
+         color: white;
+         height: 100vh;
+      }
+
+      header {
+         background: #2176c7;
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         padding: 10px 20px;
+         flex-wrap: wrap;
+      }
+
+      .logo {
+         display: flex;
+         align-items: center;
+      }
+
+      .logo img {
+         margin-right: 10px;
+         height: 50%;
+         width: 60%;
+      }
+
+      .logo span {
+         font-size: 24px;
+         font-weight: bold;
+         color: #ffd700;
+      }
+
+      .logo small {
+         display: block;
+         font-size: 12px;
+         color: #fff;
+      }
+
+      .contact {
+         text-align: right;
+         font-size: 14px;
+         line-height: 1.4;
+      }
+
+      .contact .numbr {
+         color: #ffd500;
+         text-decoration: none;
+         font-weight: 800;
+      }
+
+      .contact .company {
+         color: #fff;
+         text-decoration: underline;
+      }
+
+      a {
+         color: #ffffff;
+         text-decoration: none;
+      }
+
+      main {
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         min-height: calc(100vh - 160px);
+      }
+
+      .login-container {
+         background: white;
+         padding: 30px;
+         border-radius: 5px;
+         width: 100%;
+         max-width: 400px;
+         text-align: center;
+         color: black;
+      }
+
+      .login-box img.logo-img {
+         max-width: 180px;
+      }
+
+      .tagline {
+         margin-top: 0;
+         font-size: 14px;
+         color: #444;
+         margin-bottom: 20px;
+      }
+
+      label {
+         display: block;
+         text-align: left;
+         margin-bottom: 3px;
+         /* font-weight: bold; */
+      }
+
+      .input-group {
+         display: flex;
+         align-items: center;
+         margin-bottom: 15px;
+         border: 1px solid #ccc;
+         border-radius: 3px;
+         overflow: hidden;
+         height: 35px;
+      }
+
+      .input-group .icon {
+         background: #eee;
+         padding: 10px;
+      }
+
+      input-group .icon i {
+         color: #666;
+      }
+
+      .input-group input {
+         border: none;
+         flex: 1;
+         padding: 8px;
+         outline: none;
+         height: 30px;
+      }
+
+      button {
+         width: 100%;
+         background-color: #2a97df;
+         border: none;
+         color: white;
+         padding: 10px;
+         font-size: 14px;
+         border-radius: 3px;
+         cursor: pointer;
+      }
+
+      .help {
+         margin-top: 10px;
+         font-size: 12px;
+         color: #666;
+      }
+
+      footer {
+         text-align: center;
+         font-size: 14px;
+         padding: 15px;
+         background: #004b91;
+         margin-top: 30px;
+      }
+
+      footer a {
+         color: #ffd700;
+         text-decoration: none;
+      }
+   </style>
+</head>
+
+<body>
+   <header>
+      <div class="logo">
+         <br><br><br>
+      </div>
+      <div class="contact">
+
+      </div>
+   </header>
+
+   <main>
+      <div class="login-container">
+         <div class="login-box">
+            <img src="https://eisdigital.com/eiscuploads/wbpsbg/instlogo.png" alt="Sampurna logo" class="logo-img" />
+
+
+            <form id="loginForm">
+               <label for="loginId">Login Id</label>
+               <div class="input-group">
+                  <span class="icon"><img src="https://eisdigital.com/cloud/images/loginicon/login.png" alt=""> </span>
+                  <input type="text" name="username" id="loginId" placeholder="Enter Login ID" required />
+               </div>
+
+               <label for="password">Password</label>
+               <div class="input-group" style="position:relative;">
+                  <span class="icon"><img src="https://eisdigital.com/cloud/images/loginicon/password.png"
+                        alt=""></span>
+                  <input type="password" name="password" id="password" placeholder="Enter Password" required />
+                  <span id="togglePassword" style="position:absolute; right:10px; cursor:pointer; color:#888; font-size:18px; z-index:2; top:7px;">
+                    <i class="fa fa-eye" aria-hidden="true"></i>
+                  </span>
+               </div>
+
+               <button type="submit" onclick="handleLogin()">Login</button>
+
+               <p class="help"><a href="" style="color: #2176c7;">Can't access your account?</a></p>
+            </form>
+            <button><a href="registration.html">New User</a></button>
+            <p id="status"></p>
+         </div>
+      </div>
+   </main>
+
+   <footer>
+
+   </footer>
+   <!-- THIS CODE FOR JS SCRIPT DEFINE ADMIN ID AND PASSWORD -->
+
+
+   <!-- <script>
+      function handleLogin() {
+         const loginId = document.getElementById('loginId').value;
+         const password = document.getElementById('password').value;
+
+         // Dummy check for demo
+         if (loginId === '107413' && password === 'password') {
+            alert('Login successful!');
+         } else {
+            alert('Invalid credentials.');
+         }
+      }
+
+   </script> -->
+
+   <!-- THIS CODE FOR JS SCRIPT DEFINE ADMIN ID AND PASSWORD USING JSON FILE-->
+   <!-- <script>
+      document.getElementById("loginForm").addEventListener("submit", async function (e) {
+         e.preventDefault();
+         const username = e.target.username.value;
+         const password = e.target.password.value;
+
+         try {
+            const response = await fetch("users.json");
+            const users = await response.json();
+
+            const match = users.find(u => u.username === username && u.password === password);
+            const status = document.getElementById("status");
+
+            if (match) {
+               status.textContent = "Login successful!";
+               status.style.color = "green";
+               // Redirect or do something
+               setTimeout(() => {
+                  window.location.href = "registration.html";
+               }, 1000);
+            } else {
+               status.textContent = "Invalid username or password.";
+               status.style.color = "red";
+            }
+         } catch (err) {
+            console.error("Error reading JSON:", err);
+            document.getElementById("status").textContent = "Failed to load user data.";
+         }
+      });
+   </script> -->
+
+
+   <script>
+      document.getElementById("loginForm").addEventListener("submit", async function (e) {
+         e.preventDefault();
+
+         const regId = document.getElementById("loginId").value.trim();
+         const password = document.getElementById("password").value.trim();
+         const status = document.getElementById("status");
+
+         status.textContent = "🔄 Checking credentials...";
+         status.style.color = "gray";
+
+         // 1. Check against local admin JSON file
+         try {
+            const adminRes = await fetch("users.json");
+            const adminUsers = await adminRes.json();
+
+            const adminMatch = adminUsers.find(u => u.username === regId && u.password === password);
+            if (adminMatch) {
+               status.textContent = "✅ Admin login successful!";
+               status.style.color = "green";
+               setTimeout(() => {
+                  window.location.href = "registration.html";
+               }, 1000);
+               return;
+            }
+         } catch (err) {
+            console.error("Admin JSON load error:", err);
+            // Continue to student check
+         }
+
+         // 2. Check against student credentials in Google Sheet
+         try {
+            const sheetRes = await fetch(`https://script.google.com/macros/s/AKfycbwyNQ7cqxADXT5DAtuw7ikCiiSdoa3sXuhFWDimsE8783yVjan8uZBjWVcncuDuaGUh/exec?loginRegId=${encodeURIComponent(regId)}&loginPass=${encodeURIComponent(password)}`);
+            ;
+            const result = await sheetRes.json();
+
+            if (result.status === "success") {
+               sessionStorage.setItem("studentData", JSON.stringify(result.student));
+               status.textContent = "✅ Student login successful!";
+               status.style.color = "green";
+               setTimeout(() => {
+                  window.location.href = "student_profile_ui.html";
+               }, 1000);
+            } else {
+               status.textContent = " Invalid login credentials.";
+               status.style.color = "red";
+            }
+         } catch (err) {
+            console.error("Student login error:", err);
+            status.textContent = "❌ Error connecting to login server.";
+            status.style.color = "red";
+         }
+      });
+      $(".toggle-password").click(function () {
+
+         $(this).toggleClass("fa-eye fa-eye-slash");
+         var input = $($(this).attr("toggle"));
+         if (input.attr("type") == "password") {
+            input.attr("type", "text");
+         } else {
+            input.attr("type", "password");
+         }
+      });
+   </script>
+   <script>
+  document.getElementById("togglePassword").addEventListener("click", function () {
+    const pwd = document.getElementById("password");
+    const icon = this.querySelector("i");
+    if (pwd.type === "password") {
+      pwd.type = "text";
+      icon.classList.remove("fa-eye");
+      icon.classList.add("fa-eye-slash");
+    } else {
+      pwd.type = "password";
+      icon.classList.remove("fa-eye-slash");
+      icon.classList.add("fa-eye");
+    }
+  });
+</script>
+
+</body>
+
+</html>

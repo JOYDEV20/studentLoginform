@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Panel - Sampurna</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: #f7faff;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .panel-container {
+      max-width: 400px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      padding: 30px 24px;
+      text-align: center;
+    }
+    h2 {
+      color: #2176c7;
+      margin-bottom: 18px;
+    }
+    .student-info {
+      text-align: left;
+      margin-bottom: 24px;
+    }
+    .student-info strong {
+      color: #004b91;
+      display: inline-block;
+      width: 120px;
+    }
+    .logout-btn {
+      background: #2176c7;
+      color: #fff;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 4px;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .logout-btn:hover {
+      background: #003b5c;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel-container">
+    <h2>Welcome, <span id="studentName"></span>!</h2>
+    <div class="student-info" id="studentInfo"></div>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+  <script>
+    // Get student data from sessionStorage
+    const studentData = JSON.parse(sessionStorage.getItem("studentData") || "{}");
+    if (!studentData || !studentData.name) {
+      // Not logged in, redirect to login
+      window.location.href = "login.html";
+    } else {
+      document.getElementById("studentName").textContent = studentData.name;
+      // Show all fields
+      let html = "";
+      for (const key in studentData) {
+        html += `<div><strong>${key.replace(/([A-Z])/g, ' $1').replace(/^./, s => s.toUpperCase())}:</strong> ${studentData[key]}</div>`;
+      }
+      document.getElementById("studentInfo").innerHTML = html;
+    }
+    function logout() {
+      sessionStorage.removeItem("studentData");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

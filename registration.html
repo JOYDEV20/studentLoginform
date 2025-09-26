@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration Form</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      color: #ffffff;
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 0px;
+      background-image: linear-gradient(60deg, #29323c 0%, #485563 100%);
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: #fff;
+      color: #29323c;
+      margin: 10px 0;
+      padding: 12px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group1 {
+      margin-bottom: 0px;
+      padding-left: 420px;
+    }
+
+    h3 {
+      justify-content: right;
+      padding-left: 50px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 5px;
+    }
+
+    .error {
+      color: red;
+      font-size: 0.9em;
+      display: none;
+    }
+
+    .valid {
+      border: 2px solid green;
+    }
+
+    .invalid {
+      border: 2px solid red;
+    }
+
+    #logo {
+      padding-left: 0;
+      border-radius: 20px;
+    }
+
+    #logo img {
+      border-radius: 20px;
+      width: 250px;
+    }
+
+    /* #detailsBtn {
+      display: block;
+      margin: 20px auto 0 auto;
+      padding: 10px 30px;
+      background-color: #1abc9c;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+    } */
+
+    /* button[type="submit"] {
+      background-color: #ed1b69;
+      color: white;
+      font-size: 16px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      margin-top: 0px;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #c71555;
+      transform: translateY(-2px);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(2px);
+    } */
+
+    #loadMoreBtn,
+    #ShowLessBtn {
+      margin: auto;
+      display: block;
+      padding: 10px 20px;
+      background-color: #ed1b69;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 16px;
+
+    }
+
+    #loadMoreBtn,
+    #ShowLessBtn:hover {
+      background-color: #c71555;
+    }
+
+    button[type="submit"] {
+      background-color: #ed1b69;
+      color: white;
+      font-size: 16px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      margin-top: 0px;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #c71555;
+      transform: translateY(-2px);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(2px);
+    }
+
+    #detailsBtn {
+      display: block;
+      margin: 20px auto 0 auto;
+      padding: 10px 30px;
+      background-color: #1abc9c;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+    }
+
+    #detailsBtn:hover {
+      background-color: #149c82;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="logo">
+    <img src="ss.png">
+  </div>
+  <div class="form-group1">
+    <form id="registrationForm">
+      <div class="form-group">
+        <label>Upload Image:</label>
+        <input type="file" id="imageUpload" accept="image/*" required />
+        <img id="imagePreview" src="" alt="Image Preview" style="display:none; max-width: 200px; margin-top: 10px;" />
+
+        <div class="error" id="imageError">Please upload an image</div>
+      </div>
+  </div>
+  <div class="form-group">
+    <label>Full Name:</label>
+    <input type="text" id="name" required />
+    <div class="error" id="nameError">Please enter your full name</div>
+  </div>
+
+  <div class="form-group">
+    <label>Guardian Name:</label>
+    <input type="text" id="guardianName" required />
+    <div class="error" id="guardianNameError">Please enter your guardian's name</div>
+  </div>
+
+  <div class="form-group">
+    <label>Phone Number:</label>
+    <input type="tel" id="phone" required />
+    <div class="error" id="phoneError">Please enter a valid 10-digit phone number</div>
+  </div>
+
+  <div class="form-group">
+    <label>Email ID:</label>
+    <input type="email" id="email" required />
+    <div class="error" id="emailError">Please enter a valid email address</div>
+  </div>
+
+  <div class="form-group">
+    <label>Address:</label>
+    <textarea id="address" required></textarea>
+    <div class="error" id="addressError">Please enter your address</div>
+  </div>
+
+  <div class="form-group" style="position:relative;">
+    <label>Date of Birth:</label>
+    <input type="date" id="dob" required style="padding-right:32px;" />
+    <span id="dobCalendarIcon" style="position:absolute; right:12px; top:38px; cursor:pointer;">
+      <i class="fa fa-calendar"></i>
+    </span>
+    <div class="error" id="dobError">You must be at least 18 years old</div>
+  </div>
+  <div class="form-group">
+    <label>Aadhar Card Number:</label>
+    <input type="text" id="aadhaar" maxlength="14" required />
+    <div class="error" id="aadhaarError">Please enter a valid 12-digit Aadhar number</div>
+  </div>
+  <div class="form-group">
+    <label>Gender:</label>
+    <select id="gender" placeholder="Select Gender" required>
+      <option value="" selected disabled>Select Gender</option>
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+      <option value="other">Other</option>
+    </select>
+    <div class="error" id="genderError">Please select your gender</div>
+  </div>
+
+  <div class="form-group">
+    <label>Program:</label>
+    <select id="program" required>
+      <option value="" selected disabled>Select Program</option>
+      <option value="computer">Computer</option>
+      <option value="dress_designing">Dress Designing</option>
+      <option value="beautician">Beautician</option>
+    </select>
+    <div class="error" id="programError">Please select a program</div>
+  </div>
+
+  <div class="form-group">
+    <label>Course Name:</label>
+    <select id="course" required>
+      <option value="" selected disabled>Select Course</option>
+      <option value="web_dev">Web Development</option>
+      <option value="data_science">Data Science</option>
+      <option value="digital_marketing">Digital Marketing</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Duration:</label>
+    <input type="text" id="duration" readonly />
+  </div>
+
+  <div class="form-group">
+    <label>Fees:</label>
+    <input type="text" id="fees" readonly />
+  </div>
+  <div class="form-group">
+    <label>Fees Including GST 18%:</label>
+    <input type="text" id="feesGST" readonly />
+  </div>
+
+  <br>
+  <div class="container">
+    <ul id="itemList">
+    </ul>
+    <button type="button" target="_blank" id="loadMoreBtn" style="display:none;">EMI</button>
+    <button type="button" target="_blank" id="ShowLessBtn" style="display:none; margin-top: 10px;">Show Less</button>
+    <button type="button" id="detailsBtn" style="display:none;">Fees Details</button>
+
+
+    <br><br>
+  </div>
+  <button type="submit">Submit</button>
+  </form>
+
+
+  <script>
+    // Reset form data if page is reloaded
+    if (performance.navigation.type === 1) {
+      sessionStorage.removeItem("formData");
+    }
+
+    let emiList = [];
+
+    // Program wise courses
+    const programCourses = {
+      computer: {
+        BC: { name: "BASIC COMPUTER (BC)", duration: "6 Months", fees: "₹2,000" },
+        ACE: { name: "ADVANCED COMPUTER EDUCATION (ACE)", duration: "6 Months", fees: "₹4,000" },
+        CFA: { name: "CERTIFICATE IN FINANCIAL ACCOUNTING (CFA)", duration: "6 Months", fees: "₹5,000" },
+        AFA: { name: "ADVANCED FINANCIAL ACCOUNTING (AFA)", duration: "6 Months", fees: "₹7,000" },
+        CWD: { name: "CERTIFICATE IN WEB DESIGNING (CWD)", duration: "6 Months", fees: "₹7,000" },
+        AWD: { name: "ADVANCED WEB DESIGNING (AWD)", duration: "6 Months", fees: "₹7,000" },
+        CGD: { name: "CERTIFICATE IN GRAPHICS DESIGN (CGD)", duration: "6 Months", fees: "₹7,000" },
+        AGD: { name: "ADVANCED GRAPHICS DESIGN (AGD)", duration: "6 Months", fees: "₹7,000" },
+        CGAI: { name: "GENERATIVE AI (CGAI)", duration: "3 Months", fees: "₹4,000" }
+      },
+      dress_designing: {
+        CBD: { name: "CERTIFICATE IN BASIC DRESS DESIGINE(CBD)", duration: "4 Months", fees: "₹3,000" },
+        CEFP: { name: "CERTIFICATE IN EMBODERY & FABRIC PRINT (CEFP)", duration: "8 Months", fees: "₹3,500" },
+        CDW: { name: "CRTIFICATE IN DESIGINER WOMEN'S WEAR(CDW)", duration: "8 Months", fees: "₹2,500" }
+      },
+      beautician: {
+        CBMF: { name: "CERTIFICATE IN BASIC MAKE-UP FOUNDATION(CBMF)", duration: "3 Months", fees: "₹3,000" },
+        CAMF: { name: "CERTIFICATE IN ADVANCED MAKEUP FOUNDATION(CAMF)", duration: "6 Months", fees: "₹7,000" },
+        CNA: { name: "CERTIFICATE IN NAIL ARTS(CNA)", duration: "3 Months", fees: "₹3,000" }
+      }
+    };
+
+    // ✅ When program changes → load its courses
+    $('#program').change(function () {
+      const selectedProgram = $(this).val();
+      const courseDropdown = $('#course');
+      courseDropdown.empty().append('<option value="" disabled selected>Select Course</option>');
+
+      if (programCourses[selectedProgram]) {
+        Object.entries(programCourses[selectedProgram]).forEach(([key, details]) => {
+          courseDropdown.append(`<option value="${key}">${details.name}</option>`);
+        });
+      }
+    });
+
+    // ✅ When course changes → set duration & fees
+    $('#course').change(function () {
+      const program = $('#program').val();
+      const selectedCourse = $(this).val();
+
+      if (programCourses[program] && programCourses[program][selectedCourse]) {
+        const { duration, fees } = programCourses[program][selectedCourse];
+        const fee = parseFloat(fees.replace(/[₹,]/g, ''));
+        const gst = fee * 0.18;
+        const totalWithGST = fee + gst;
+        const emi = Math.round(totalWithGST / 5);
+
+        $('#duration').val(duration);
+        $('#fees').val(`₹${fee.toLocaleString()}`);
+        $('#feesGST').val(`₹${totalWithGST.toLocaleString(undefined, { maximumFractionDigits: 2 })}`);
+
+        // EMI list update
+        emiList = [];
+        $('#itemList').empty();
+        $('#loadMoreBtn').show();
+        $('#detailsBtn').show();
+
+        for (let i = 1; i <= 5; i++) {
+          emiList.push(`EMI${i}: ₹${emi.toLocaleString()}`);
+        }
+
+
+        // 🔹 Save course details for details.html
+        const courseData = {
+          course: name,
+          duration: duration,
+          fees: `₹${fee.toLocaleString()}`,
+          gst: gst,
+          totalWithGst: totalWithGST,
+          emi: emi
+        };
+        sessionStorage.setItem("formData", JSON.stringify(courseData));
+      }
+    });
+
+
+
+    // Load More logic
+    $('#loadMoreBtn').on('click', function () {
+      $('#itemList').empty();
+
+      emiList.forEach((item, index) => {
+        setTimeout(() => {
+          $('#itemList').append(`<li style="animation-delay:${index * 0.1}s">${item}</li>`);
+        }, index * 1);
+      });
+
+      $(this).hide();
+      $('#ShowLessBtn').show();
+      //scroll to EMI list
+      $('html, body').animate({
+        scrollTop: $('#itemList').offset().top - 50
+      }, 1000);
+    });
+
+
+    // Show Less Logic
+    $('#ShowLessBtn').on('click', function () {
+      $('#itemList').empty();
+      $(this).hide();
+      $('#loadMoreBtn').show();
+
+    });
+
+    // ✅ Force uppercase & remove numbers in name fields
+    $('#name, #guardianName').on('input', function () {
+      this.value = this.value.replace(/[0-9]/g, '').toUpperCase();
+    });
+
+    // ✅ Load saved data from sessionStorage
+    const savedData = sessionStorage.getItem("formData");
+    if (savedData) {
+      const data = JSON.parse(savedData);
+      $('#name').val(data.name);
+      $('#guardianName').val(data.guardianName);
+      $('#phone').val(data.phone);
+      $('#email').val(data.email);
+      $('#address').val(data.address);
+      $('#dob').val(data.dob);
+      // 👇 Add Aadhaar restore here
+      if (data.aadhaar) {
+        let formatted = data.aadhaar.match(/.{1,4}/g)?.join('-') || '';
+        $('#aadhaar').val(formatted);
+      }
+      $('#gender').val(data.gender);
+      $('#program').val(data.program).trigger('change');
+      $('#course').val(data.course).trigger('change');
+      $('#duration').val(data.duration);
+      $('#fees').val(data.fees);
+      $('#feesGST').val(data.feesGST || "");
+
+      if (data.imageBase64) {
+        $('#imagePreview').attr('src', `data:image/jpeg;base64,${data.imageBase64}`).show();
+      }
+    }
+
+    // ✅ Validations
+    $('#dob').change(function () {
+      const dob = new Date($(this).val());
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      const m = today.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+
+      if (age < 18) {
+        $('#dobError').show();
+        $(this).addClass('invalid');
+      } else {
+        $('#dobError').hide();
+        $(this).removeClass('invalid');
+      }
+    });
+
+    // ✅ Aadhaar Validation + Auto-format XXXX-XXXX-XXXX
+    $('#aadhaar').on('input', function () {
+      let value = $(this).val().replace(/\D/g, ''); // remove non-digits
+      if (value.length > 12) value = value.substring(0, 12); // limit to 12 digits
+
+      // format with dashes
+      let formatted = value.match(/.{1,4}/g)?.join('-') || '';
+      $(this).val(formatted);
+
+      // validation: must be exactly 12 digits
+      const valid = value.length === 12;
+      $('#aadhaarError').toggle(!valid);
+      $(this).toggleClass('invalid', !valid);
+    });
+
+
+    $('#phone').on('input', function () {
+      const valid = /^\d{10}$/.test($(this).val());
+      $('#phoneError').toggle(!valid);
+      $(this).toggleClass('invalid', !valid);
+    });
+
+    $('#email').on('input', function () {
+      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($(this).val());
+      $('#emailError').toggle(!valid);
+      $(this).toggleClass('invalid', !valid);
+    });
+
+    // ✅ Image preview
+    function getBase64(file, callback) {
+      const reader = new FileReader();
+      reader.onload = function () {
+        const base64 = reader.result.split(',')[1];
+        callback(base64);
+      };
+      reader.readAsDataURL(file);
+    }
+    $('#imageUpload').change(function () {
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          $('#imagePreview').attr('src', e.target.result).show();
+        };
+        reader.readAsDataURL(file);
+      } else {
+        $('#imagePreview').hide();
+      }
+    });
+
+    // ✅ Form Submit → Save data & go to preview.html
+    $('#registrationForm').submit(function (e) {
+      e.preventDefault();
+
+      $('#dob').trigger('change');
+      $('#phone').trigger('input');
+      $('#email').trigger('input');
+
+      const hasError = $('.error:visible').length > 0;
+      const imageFile = $('#imageUpload')[0].files[0];
+
+      if (!imageFile) {
+        $('#imageError').show();
+        return;
+      } else {
+        $('#imageError').hide();
+      }
+
+      if (hasError) {
+        alert("Please fix the errors in the form");
+        return;
+      }
+
+      getBase64(imageFile, function (base64Image) {
+        const formData = {
+          imageName: imageFile.name,
+          imageBase64: base64Image,
+          name: $('#name').val(),
+          guardianName: $('#guardianName').val(),
+          phone: $('#phone').val(),
+          email: $('#email').val(),
+          address: $('#address').val(),
+          dob: $('#dob').val(),
+          adhar: $('#aadhaar').val().replace(/-/g, ''), // store clean 12 digits
+          gender: $('#gender').val(),
+          program: $('#program').val(),
+          course: $('#course').val(),
+          duration: $('#duration').val(),
+          fees: $('#fees').val(),
+          feesGST: $('#feesGST').val(),
+        };
+
+        sessionStorage.setItem("formData", JSON.stringify(formData));
+        window.location.href = "preview.html";
+      });
+    });
+
+    // ✅ More Details button
+    document.getElementById('detailsBtn').addEventListener('click', function () {
+      window.open('details.html', '_blank');
+    });
+    document.getElementById('dobCalendarIcon').onclick = function () {
+      document.getElementById('dob').focus();
+    };
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- <script>
+    // Load More Function Anisha.....
+    if (performance.navigation.type === 1) {
+      sessionStorage.removeItem("formData"); // page reloaded
+    }
+
+    let emiList = [];
+    let visibleCount = 0;
+    $('#course').change(function () {
+      const selected = $(this).val();
+
+      const courseDetails = {
+        web_dev: { duration: "6 Months", fees: "₹45,000" },
+        data_science: { duration: "9 Months", fees: "₹75,000" },
+        digital_marketing: { duration: "3 Months", fees: "₹25,000" }
+      };
+
+      if (courseDetails[selected]) {
+        const fee = parseFloat(courseDetails[selected].fees.replace(/[₹,]/g, ''));
+        const gst = fee * 0.18;
+        const totalWithGST = fee + gst;
+        const emi = Math.round(totalWithGST / 5);
+
+        $('#duration').val(courseDetails[selected].duration);
+        $('#fees').val(`₹${fee.toLocaleString()}`);
+        $('#feesGST').val(`₹${totalWithGST.toLocaleString(undefined, { maximumFractionDigits: 2 })}`);
+
+        // Prepare EMI list but do NOT show
+        emiList = [];
+        visibleCount = 0;
+        $('#itemList').empty();
+        $('#loadMoreBtn').show();
+        $('#detailsBtn').show();
+
+        for (let i = 1; i <= 5; i++) {
+          emiList.push(`EMI${i}: ₹${emi.toLocaleString()}`);
+        }
+      }
+    });
+
+    // Load More logic
+    $('#loadMoreBtn').on('click', function () {
+      $('#itemList').empty();
+      emiList.forEach(item => {
+        $('#itemList').append(`<li>${item}</li>`);
+      });
+
+      // Hide the button after showing all
+      $(this).hide();
+    });
+    // Close Load More Logic
+
+
+
+    $('#name, #guardianName').on('input', function () {
+      // Remove numbers and convert to uppercase
+      this.value = this.value.replace(/[0-9]/g, '').toUpperCase();
+    });
+
+
+    // Load saved data from sessionStorage if available
+    // ✅ This will pre-fill the form if the user has already entered data
+    const savedData = sessionStorage.getItem("formData");
+    if (savedData) {
+      const data = JSON.parse(savedData);
+      $('#name').val(data.name);
+      $('#guardianName').val(data.guardianName);
+      $('#phone').val(data.phone);
+      $('#email').val(data.email);
+      $('#address').val(data.address);
+      $('#dob').val(data.dob);
+      $('#gender').val(data.gender);
+      $('#course').val(data.course).trigger('change'); // update fees/duration
+      $('#duration').val(data.duration);
+      $('#fees').val(data.fees);
+      $('#feesGST').val(data.feesGST || "");
+
+      // 👇 Re-calculate EMI
+      const feeString = data.fees.replace(/[₹,]/g, '');
+      const fee = parseFloat(feeString);
+      const gst = fee * 0.18;
+      const totalWithGST = fee + gst;
+      const emiAmount = Math.round(totalWithGST / 5);
+
+      for (let i = 1; i <= 5; i++) {
+        $(`#emi${i}`).text(`₹${emiAmount.toLocaleString()}`);
+      }
+
+      // Optionally show the image if already uploaded (base64 preview)
+      if (data.imageBase64) {
+        $('#imagePreview').attr('src', `data:image/jpeg;base64,${data.imageBase64}`).show();
+      }
+    }
+
+    // ✅ This script handles the form submission, course selection, and validation
+    // It uses jQuery to manage form interactions and validations.
+    $(document).ready(function () {
+      const courseDetails = {
+        web_dev: {
+          duration: "6 Months",
+          fees: "₹45,000",
+
+        },
+        data_science: {
+          duration: "9 Months",
+          fees: "₹75,000",
+
+        },
+        digital_marketing: {
+          duration: "3 Months",
+          fees: "₹25,000",
+
+        },
+      };
+      // ✅ Handle course selection
+
+      $('#course').change(function () {
+        const selected = $(this).val();
+
+        const courseDetails = {
+          web_dev: { duration: "6 Months", fees: "₹45,000" },
+          data_science: { duration: "9 Months", fees: "₹75,000" },
+          digital_marketing: { duration: "3 Months", fees: "₹25,000" }
+        };
+
+        if (courseDetails[selected]) {
+          const fee = parseFloat(courseDetails[selected].fees.replace(/[₹,]/g, ''));
+          const gst = fee * 0.18;
+          const totalWithGST = fee + gst;
+          const emi = Math.round(totalWithGST / 5);
+
+          $('#duration').val(courseDetails[selected].duration);
+          $('#fees').val(`₹${fee.toLocaleString()}`);
+          $('#feesGST').val(`₹${totalWithGST.toLocaleString(undefined, { maximumFractionDigits: 2 })}`);
+
+          // 👉 Store course-only info in sessionStorage
+          const courseData = {
+            course: selected,
+            duration: courseDetails[selected].duration,
+            fees: `₹${fee.toLocaleString()}`,
+            gst: gst,
+            emi: emi,
+            totalWithGst: totalWithGST
+          };
+
+          sessionStorage.setItem("courseDetails", JSON.stringify(courseData));
+
+          // Optional: Show "More Details" button
+          $('#detailsBtn').show();
+        }
+      });
+
+      // ✅ Validation for required fields
+
+      $('#dob').change(function () {
+        const dob = new Date($(this).val());
+        const today = new Date();
+        let age = today.getFullYear() - dob.getFullYear();
+        const m = today.getMonth() - dob.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+
+        if (age < 18) {
+          $('#dobError').show();
+          $(this).addClass('invalid');
+        } else {
+          $('#dobError').hide();
+          $(this).removeClass('invalid');
+        }
+      });
+
+      $('#phone').on('input', function () {
+        const valid = /^\d{10}$/.test($(this).val());
+        $('#phoneError').toggle(!valid);
+        $(this).toggleClass('invalid', !valid);
+      });
+
+      $('#email').on('input', function () {
+        const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($(this).val());
+        $('#emailError').toggle(!valid);
+        $(this).toggleClass('invalid', !valid);
+      });
+
+      function getBase64(file, callback) {
+        const reader = new FileReader();
+        reader.onload = function () {
+          const base64 = reader.result.split(',')[1];
+          callback(base64);
+        };
+        reader.readAsDataURL(file);
+      }
+      $('#imageUpload').change(function () {
+        const file = this.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            $('#imagePreview').attr('src', e.target.result).show();
+          };
+          reader.readAsDataURL(file);
+        } else {
+          $('#imagePreview').hide();
+        }
+      });
+
+
+      // ✅ Modified this part: redirect to preview.html instead of posting to Google Script immediately
+      $('#registrationForm').submit(function (e) {
+        e.preventDefault();
+
+        $('#dob').trigger('change');
+        $('#phone').trigger('input');
+        $('#email').trigger('input');
+
+        const hasError = $('.error:visible').length > 0;
+        const imageFile = $('#imageUpload')[0].files[0];
+
+        if (!imageFile) {
+          $('#imageError').show();
+          return;
+        } else {
+          $('#imageError').hide();
+        }
+
+        if (hasError) {
+          alert("Please fix the errors in the form");
+          return;
+        }
+
+
+        getBase64(imageFile, function (base64Image) {
+          const formData = {
+            imageName: imageFile.name,
+            imageBase64: base64Image,
+            // ✅ Collect all form data 
+            name: $('#name').val(),
+            guardianName: $('#guardianName').val(),
+            phone: $('#phone').val(),
+            email: $('#email').val(),
+            address: $('#address').val(),
+            dob: $('#dob').val(),
+            gender: $('#gender').val(),
+            course: $('#course').val(),
+            duration: $('#duration').val(),
+            fees: $('#fees').val(),
+            feesGST: $('#feesGST').val(),
+
+          };
+          // ✅ NEW: Save to sessionStorage for preview page
+          sessionStorage.setItem("formData", JSON.stringify(formData));
+          window.location.href = "preview.html"; // ✅ Redirect to preview
+
+
+        });
+      });
+    });
+    document.getElementById('detailsBtn').addEventListener('click', function () {
+      window.open('details.html', '_blank');
+    });
+  </script> -->
+</body>
+
+</html>
